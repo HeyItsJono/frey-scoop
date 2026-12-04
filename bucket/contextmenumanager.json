@@ -1,0 +1,37 @@
+{
+    "version": "1.1.0",
+    "description": "Context Menu Manager for Windows 11 and the legacy Context Menu, available as a standalone app and a PowerToys Command Palette extension.",
+    "homepage": "https://github.com/medallyon/ContextMenuManager",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/medallyon/ContextMenuManager/releases/download/v1.1.0/ContextMenuManager-win-x64.zip",
+            "hash": "e87ad3b7ae2e93760c73f9a59f038539265256106e633075e288a679bd262e52"
+        },
+        "arm64": {
+            "url": "https://github.com/medallyon/ContextMenuManager/releases/download/v1.1.0/ContextMenuManager-win-arm64.zip",
+            "hash": "e7b01df2f0acc16d29034c04ae1693f6e94695ef0e9c5d71b67ffac7bcb29bbe"
+        }
+    },
+    "bin": "ContextMenuManager.exe",
+    "shortcuts": [
+        [
+            "ContextMenuManager.exe",
+            "Context Menu Manager"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/medallyon/ContextMenuManager/releases/download/v$version/ContextMenuManager-win-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/medallyon/ContextMenuManager/releases/download/v$version/ContextMenuManager-win-arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/medallyon/ContextMenuManager/releases/download/v$version/SHA256SUMS.txt"
+        }
+    }
+}
