@@ -1,0 +1,39 @@
+{
+    "version": "1.3.4",
+    "description": "Free, open-source IDM alternative with up to 32 connections, browser integration, video & MP3 downloads, torrents, and crash-safe resume.",
+    "homepage": "https://github.com/FortoGraphy/prism-download-manager",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/FortoGraphy/prism-download-manager/releases/download/v1.3.4/Prism_1.3.4_x64-setup.exe",
+            "hash": "701ce30c54808dfb22e8327dbf7294a6b7ec7d0a84f832e12cfdfec65ed40627"
+        }
+    },
+    "installer": {
+        "args": [
+            "/S",
+            "/D=$dir"
+        ]
+    },
+    "uninstaller": {
+        "file": "uninstall.exe",
+        "args": [
+            "/S"
+        ]
+    },
+    "bin": [
+        "prism.exe",
+        "prism-native-host.exe"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/FortoGraphy/prism-download-manager/releases/download/v`$version/Prism_`$version_x64-setup.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "version": "0.2.51",
+    "description": "Fast, aesthetic GPU-accelerated terminal for Windows.",
+    "homepage": "https://github.com/akrram0/atlas-terminal",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/akrram0/atlas-terminal/releases/download/v0.2.51/atlas-terminal-windows-x64.zip",
+            "hash": "1ab207c530e83a51b17ff1dd077231392dc06123ece5b6971af7b32c5fb907ef"
+        }
+    },
+    "bin": "atlas-terminal.exe",
+    "shortcuts": [
+        [
+            "atlas-terminal.exe",
+            "Atlas Terminal"
+        ]
+    ],
+    "notes": "Config in %USERPROFILE%\\.config\\atlas\\settings.json.",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/akrram0/atlas-terminal/releases/download/v$version/atlas-terminal-windows-x64.zip"
+            }
+        }
+    }
+}

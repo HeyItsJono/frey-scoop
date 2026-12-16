@@ -1,0 +1,28 @@
+{
+    "version": "0.2.6",
+    "description": "Rust desktop client for Instagram with per-account browser sessions and an encrypted SQLCipher vault.",
+    "homepage": "https://github.com/lucasapolinarioo/instafast-plus",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/lucasapolinarioo/instafast-plus/releases/download/v0.2.6/instafast-plus-v0.2.6-windows-x86_64.zip",
+            "hash": "565a4ea8ffdc74bb140be67a4bf777916a3db91e26cec68325e24d6bf8930406"
+        }
+    },
+    "bin": "instafast-plus.exe",
+    "shortcuts": [
+        [
+            "instafast-plus.exe",
+            "InstaFast Plus"
+        ]
+    ],
+    "notes": "Requires Microsoft Edge WebView2 Evergreen Runtime (pre-installed on Windows 11).",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/lucasapolinarioo/instafast-plus/releases/download/v$version/instafast-plus-v$version-windows-x86_64.zip"
+            }
+        }
+    }
+}
