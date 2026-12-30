@@ -1,0 +1,36 @@
+{
+    "version": "0.8.2-beta",
+    "description": "Free, open-source desktop app for offline AI image and video upscaling, denoising and restoration.",
+    "homepage": "https://localsr.com",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.8.2-beta/LocalSR-v0.8.2-beta-Windows-CPU-x86_64-portable.zip",
+            "hash": "31d81a3730f4a3ac886189acea47cf60743f74e7fe9a84fec025f1d06e8b6705"
+        }
+    },
+    "extract_dir": "localsr",
+    "bin": "LocalSR.exe",
+    "shortcuts": [
+        [
+            "LocalSR.exe",
+            "LocalSR"
+        ]
+    ],
+    "persist": "LocalSR-Data",
+    "checkver": {
+        "url": "https://api.github.com/repos/HerRei/local-upscale/releases",
+        "jsonpath": "$[0].tag_name",
+        "regex": "v([\\d.]+(?:-[a-zA-Z0-9]+)?)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/HerRei/local-upscale/releases/download/v$version/LocalSR-v$version-Windows-CPU-x86_64-portable.zip",
+                "hash": {
+                    "url": "https://github.com/HerRei/local-upscale/releases/download/v$version/SHA256SUMS"
+                }
+            }
+        }
+    }
+}
