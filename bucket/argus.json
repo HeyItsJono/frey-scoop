@@ -1,0 +1,60 @@
+{
+    "version": "0.10.1",
+    "description": "Fast, modern, information-rich task manager for Windows (official installer, Program Files)",
+    "homepage": "https://argustask.com",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.10.1/Argus_0.10.1_x64-setup.exe#/setup.exe",
+            "hash": "75dc50e62fdb42a61d3b2735caf287b6d0471d2808c7ab59b6f6a62bfabef384"
+        },
+        "arm64": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.10.1/Argus_0.10.1_arm64-setup.exe#/setup.exe",
+            "hash": "06046915a4345d7f713a913bc70a81fd4bbf72b3800e2b8eddc40b0977303ee3"
+        }
+    },
+    "installer": {
+        "script": [
+            "$keys = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Argus', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Argus'",
+            "$installed = $keys | ForEach-Object { Get-ItemProperty $_ -ErrorAction SilentlyContinue } | Select-Object -First 1",
+            "$current = $null",
+            "if ($installed) { try { $current = [version]$installed.DisplayVersion } catch { $current = [version]'999.0' } }",
+            "if ($current -and $current -ge [version]$version) {",
+            "    Write-Host \"Argus $($installed.DisplayVersion) is already installed and updates itself; skipping the installer.\"",
+            "} else {",
+            "    Write-Host 'Running the Argus installer (approve the admin prompt)...'",
+            "    Start-Process \"$dir\\setup.exe\" -ArgumentList '/P' -Wait",
+            "}"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    $keys = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Argus', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Argus'",
+            "    $installed = $keys | ForEach-Object { Get-ItemProperty $_ -ErrorAction SilentlyContinue } | Select-Object -First 1",
+            "    if ($installed -and $installed.UninstallString) {",
+            "        Write-Host 'Running the Argus uninstaller (approve the admin prompt)...'",
+            "        Start-Process $installed.UninstallString.Trim('\"') -ArgumentList '/P'",
+            "    }",
+            "}"
+        ]
+    },
+    "notes": [
+        "Argus is installed in Program Files by its own installer and updates itself.",
+        "'scoop update' runs the installer only when your copy is older than the bucket's version.",
+        "Settings and history stay in %APPDATA% and %LOCALAPPDATA%\\dev.argus.taskmanager."
+    ],
+    "checkver": {
+        "github": "https://github.com/Ray-lea/Argus"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64-setup.exe#/setup.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_arm64-setup.exe#/setup.exe"
+            }
+        }
+    }
+}
